@@ -8,7 +8,7 @@ int main(void) {
 
     number = 999;
     total = 0;
-    i = 1;
+    i = 0;
     while (i <= number) {
         total = total + i;
         i = i + 1;
