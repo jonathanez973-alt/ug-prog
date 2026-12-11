@@ -1,43 +1,39 @@
 #include <unistd.h>
 
-static void	ft_putchar(char c)
+static void ft_putchar(char c)
 {
-	write(1, &c, 1);
+    write(1, &c, 1);
 }
 
-static void	ft_line(int x, char first, char mid, char last)
+static void ft_line(int x, char l, char m, char r)
 {
-	int	i;
+    int i;
 
-	i = 0;
-	while (i < x)
-	{
-		if (i == 0)
-			ft_putchar(first);
-		else if (i == x - 1)
-			ft_putchar(last);
-		else
-			ft_putchar(mid);
-		i++;
-	}
-	ft_putchar('\n');
+    ft_putchar(l);
+    i = 1;
+    while (i < x - 1)
+    {
+        ft_putchar(m);
+        i++;
+    }
+    if (x > 1)
+        ft_putchar(r);
+    ft_putchar('\n');
 }
 
-void	ft_square_four(int x, int y)
+void ft_square_four(int x, int y)
 {
-	int	row;
+    int i;
 
-	if (x <= 0 || y <= 0)
-		return ;
-	row = 0;
-	while (row < y)
-	{
-		if (row == 0)
-			ft_line(x, 'A', 'B', 'C');
-		else if (row == y - 1)
-			ft_line(x, 'C', 'B', 'A');
-		else
-			ft_line(x, 'B', ' ', 'B');
-		row++;
-	}
+    if (x <= 0 || y <= 0)
+        return;
+    ft_line(x, 'A', 'B', 'C');
+    i = 1;
+    while (i < y - 1)
+    {
+        ft_line(x, 'B', ' ', 'B');
+        i++;
+    }
+    if (y > 1)
+        ft_line(x, 'C', 'B', 'A');
 }
