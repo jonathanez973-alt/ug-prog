@@ -1,27 +1,29 @@
+
 #include <stdio.h>
 
-void	ft_print_even_numbers_in_range(int start, int end)
+static void print_even(int n, int *first)
 {
-	long long	i;
-	long long	step;
-	int			first;
+    if (*first == 0)
+        printf(" ");
+    printf("%d", n);
+    *first = 0;
+}
 
-	first = 1;
-	step = 1;
-	if (start > end)
-		step = -1;
-	i = start;
-	while ((step == 1 && i <= end) || (step == -1 && i >= end))
-	{
-		if (i % 2 == 0)
-		{
-			if (!first)
-				printf(" ");
-			printf("%lld", i);
-			first = 0;
-		}
-		i = i + step;
-	}
-	if (!first)
-		printf("\n");
+void ft_print_even_numbers_in_range(int start, int end)
+{
+    int first;
+    int step;
+
+    first = 1;
+    step = 1;
+    if (start > end)
+        step = -1;
+    while (start != end)
+    {
+        if (start % 2 == 0)
+            print_even(start, &first);
+        start = start + step;
+    }
+    if (end % 2 == 0)
+        print_even(end, &first);
 }
