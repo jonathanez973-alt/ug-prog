@@ -1,14 +1,18 @@
+#include <stdio.h>
+
+#include <limits.h>
+
 int ft_cumulative(int number)
 {
-    int i;
-    int result;
+    int sum;
 
-    i = 0;
-    result = 0;
-    while (i <= number)
+    sum = 0;
+    while (number > 0)
     {
-        result = result + i;
-        i++;
+        if (sum > INT_MAX - number)
+            return (0);
+        sum = sum + number;
+        number--;
     }
-    return (result);
+    return (sum);
 }
