@@ -1,22 +1,14 @@
 #include <stdio.h>
 
-void ft_pyramid(int number)
+void ft_print_number_len(int number)
 {
-    int x;
-    int i;
+    int count;
 
-    x = 0;
-    while (x <= number)
+    count = 1;
+    while (number >= 10 || number <= -10)
     {
-        i = 0;
-        while (i < x)
-        {
-            printf("%d", i);
-            i++;
-        }
-        printf("%d\n", x);
-        if (x == number)
-            break;
-        x++;
+        count++;
+        number = number / 10;
     }
+    printf("%d\n", count);
 }
