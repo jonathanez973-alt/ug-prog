@@ -1,18 +1,17 @@
 #include <stdio.h>
 
-void	ft_print_int_tab(int tab[], int size)
+void ft_print_int_tab(int tab[], int size)
 {
-	int	i;
+    int i;
 
-	if (size <= 0)
-		return ;
-	i = 0;
-	while (i < size)
-	{
-		if (i > 0)
-			printf(" ");
-		printf("%d", tab[i]);
-		i++;
-	}
-	printf("\n");
+    i = 0;
+    while (i < size)
+    {
+        printf("%d", tab[i]);
+        if (i < size - 1)
+            printf(" ");
+        i++;
+    }
+    if (size > 0)
+        printf("\n");
 }
