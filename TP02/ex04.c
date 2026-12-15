@@ -12,3 +12,9 @@ void ft_print_number_len(int number)
     }
     printf("%d\n", count);
 }
+
+int main(void)
+{
+    ft_print_number_len(-12345);
+    return (0);
+}
